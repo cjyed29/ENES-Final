@@ -79,7 +79,7 @@ data = {
     'Country': ['United Kingdom', 'United States', 'Japan', 'India', 'Brazil', 'Egypt'],
     'Iso_Code': ['GBR', 'USA', 'JPN', 'IND', 'BRA', 'EGY'],
     'Year': [1796, 1800, 1849, 1802, 1804, 1827],
-    'Adoption_Rate': [66, 66, 66, 66, 66, 66]   # 66 = max adoption by 1905
+    'Adoption_Rate': 6 * [100]   # 100 = max adoption by 1905
 }
 # create a pandas dataframe
 df = pd.DataFrame(data)
@@ -179,7 +179,7 @@ for continent_name, continent in continent_data.items():
         marker_size = continent['size'], #i don't understand why .size and ['size'] don't both work
         ))
 
-# marker appearance and layout
+# Marker appearance and layout
 sizeref = 2.*max(df_2007['size'])/(100**2)
 fig3.update_traces(mode='markers', marker=dict(sizemode='area',
                                               sizeref=sizeref, line_width=2))
@@ -198,10 +198,10 @@ fig3.update_layout(
         gridcolor='white',
         gridwidth=2,
     ),
-    # pretty colors yezzzz
+    # pretty colors
     paper_bgcolor='rgb(243, 243, 243)',
     plot_bgcolor='rgb(243, 243, 243)',
-    #i did something and the hover text broke so this should fix it
+    # I did something and the hover text broke so this should fix it
     hoverlabel = dict(
         font_size = 10,
         font_family = 'Arial',
@@ -214,5 +214,26 @@ fig3.show()
 # In[ ]:
 
 
+# Create subplots to properly display graphs
+fig = make_subplots(
+    rows=3, cols=1,
+    specs=[
+        [{"type": "choropleth"}], # fig1
+        [{"type": "choropleth"}], # fig2
+        [{"type": "xy"}]          # fig3
+    ]
+)
 
+for t in fig1.data:
+    fig.add_trace(t, row=1, col=1)
+
+for t in fig2.data:
+    fig.add_trace(t, row=2, col=1)
+
+for t in fig3.data:
+    fig.add_trace(t, row=3, col=1)
+
+fig.update_layout(height=1600, width=800)
+
+fig.show()
 
