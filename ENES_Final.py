@@ -69,7 +69,7 @@ fig1 = px.choropleth(
     title="Historical Introduction of the Smallpox Vaccination"
 )
 
-fig1.show()
+# fig1.show()
 
 
 # In[3]:
@@ -128,7 +128,7 @@ fig2.update_layout(
     )
 )
 
-fig2.show()
+# fig2.show()
 
 
 # In[5]:
@@ -208,7 +208,8 @@ fig3.update_layout(
         namelength = -1
     ),
 )
-fig3.show()
+
+# fig3.show()
 
 
 # In[ ]:
