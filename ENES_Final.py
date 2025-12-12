@@ -2,7 +2,10 @@
 # coding: utf-8
 
 # In[1]:
-
+''' As I am very new to Python coding, there are a few things that I was unable to iron out before submitting this assignment.
+The current code has calls to each individual plot commented out, and running it should output three graphs stacked on top of each other.
+By commenting out lines 216 to the end and uncommenting lines 75, 134, and 215 individually, you'll be able to see and interact with each
+line as you wish'''
 
 get_ipython().system('pip install plotly')
 
